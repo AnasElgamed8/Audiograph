@@ -4,21 +4,26 @@ import subprocess
 from pathlib import Path
 
 
-def peg(input: Path, output: Path):
+def make_spectrogram(in_path: Path, out_path: Path):
     subprocess.run(
         [
             "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
             "-i",
-            input,
+            in_path,
             "-lavfi",
             "showspectrumpic=s=1024x512:legend=1",
-            output,
+            "-update",
+            "1",
+            out_path,
         ],
         check=True,
     )
 
 
-input = Path("""/home/Anas/Music/Music/40mP/41m/02 40mP - 恋愛裁判.ogg""")
-output = Path("""/home/Anas/test.png""")
-peg(input, output)
+in_path = Path("""/home/Anas/Music/Music/40mP/41m/02 40mP - 恋愛裁判.ogg""")
+out_path = Path("""/home/Anas/test.png""")
+make_spectrogram(in_path, out_path)
 print("done")
