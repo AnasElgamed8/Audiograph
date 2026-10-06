@@ -52,6 +52,15 @@ class audiograph:
 
         return final_paths
 
+    def dry_run(self):
+        for src, dst in self.pairs.items():
+            print(f"{src} -> {dst}")
+
+    def run(self):
+        for src, dst in self.pairs.items():
+            Path.mkdir(dst.parent, parents=True, exist_ok=True)
+            make_spectrogram(src, dst)
+
 
 in_path = Path("""/home/Anas/Music/Music/""")
 out_path = Path("""/home/Anas/spectrograms""")
