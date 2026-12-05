@@ -5,7 +5,7 @@ import asyncio
 from pathlib import Path
 
 
-AUDIO_EXTS = {".flac", ".mp3", ".ogg"}
+AUDIO_EXTS = {".flac", ".mp3", ".ogg", "m4a"}
 
 
 class Audiograph:
@@ -63,12 +63,3 @@ class Audiograph:
             check=True,
         )
         print(f"{out_path} done")
-
-
-if __name__ == "__main__":
-    in_path = Path("""/home/Anas/Music/Music/""")
-    out_path = Path("""/home/Anas/spectrograms""")
-    au = Audiograph(in_path, out_path)
-    # au.dry_run()
-    au.run()
-    print("done")
