@@ -9,10 +9,16 @@ AUDIO_EXTS = {".flac", ".mp3", ".ogg", "m4a"}
 
 
 class Audiograph:
-    def __init__(self, in_path: Path, out_path: Path) -> None:
+    def __init__(self, in_path: Path, out_path: Path, dry_run: bool) -> None:
         self.in_path = in_path
         self.out_path = out_path
         self.pairs = self._get_pairs()
+
+        if dry_run:
+            self.dry_run()
+            return
+        else:
+            self.run()
 
     def _get_pairs(self) -> dict[Path, Path]:
         final_paths = {}
@@ -42,6 +48,7 @@ class Audiograph:
         for src, dst in self.pairs.items():
             Path.mkdir(dst.parent, parents=True, exist_ok=True)
             self.make_spectrogram(src, dst)
+        print(f"{len(self.pairs)} files all done!")
 
     def make_spectrogram(self, in_path: Path, out_path: Path):
         print(f"Processing {in_path}")
