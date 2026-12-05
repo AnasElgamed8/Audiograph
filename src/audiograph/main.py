@@ -14,7 +14,7 @@ parser.add_argument(
     "--output_dir",
     type=Path,
     help="where to save the resulting images",
-    require=True,
+    required=True,
 )
 parser.add_argument(
     "-d", "--dry-run", help="Preview the program's actions", action="store_true"
