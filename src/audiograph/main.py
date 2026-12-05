@@ -17,7 +17,7 @@ parser.add_argument(
     required=True,
 )
 parser.add_argument(
-    "-d", "--dry-run", help="Preview the program's actions", action="store_true"
+    "-d", "--dry_run", help="Preview the program's actions", action="store_true"
 )
 
 args = parser.parse_args()
