@@ -22,4 +22,4 @@ parser.add_argument(
 
 args = parser.parse_args()
 
-ag = Audiograph(args.in_path, args.out_path, args.dry_run)
+ag = Audiograph(args.input_dir, args.output_dir, args.dry_run)
